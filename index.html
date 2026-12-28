@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHARPATYI CONSULTING | Незалежний консультант зі свинарства</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0B1D33',
+                            navyDark: '#061120',
+                            navyLight: '#142E4E',
+                            gold: '#C8A24A',
+                            goldLight: '#E5C675',
+                            goldDark: '#9A782C',
+                            cream: '#F9F8F4'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #E5C675 0%, #C8A24A 50%, #9A782C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #D8B45C 0%, #B68F38 100%);
+        }
+        .hero-pattern {
+            background-color: #0B1D33;
+            background-image: radial-gradient(circle at 80% 20%, rgba(200, 162, 74, 0.14) 0%, transparent 45%),
+                              radial-gradient(circle at 15% 80%, rgba(20, 46, 78, 0.9) 0%, transparent 50%);
+        }
+        .page-view { animation: fadeIn 0.2s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-navy font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ШАПКА ТА МЕНЮ -->
+    <header class="sticky top-0 z-50 bg-brand-navyDark border-b-2 border-brand-gold shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <button type="button" onclick="openPage('home')" class="flex items-center gap-3 shrink-0 text-left focus:outline-none">
+                    <div class="w-11 h-11 rounded-full bg-white border-2 border-brand-gold flex items-center justify-center shadow-md">
+                        <span class="font-serif font-extrabold text-lg gold-gradient-text">SC</span>
+                    </div>
+                    <div>
+                        <div class="text-white font-bold tracking-wider text-sm sm:text-base leading-tight">SHARPATYI</div>
+                        <div class="text-brand-gold text-[10px] font-semibold tracking-[0.25em] uppercase">Consulting</div>
+                    </div>
+                </button>
+
+                <!-- Десктоп Меню -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <button type="button" onclick="openPage('home')" data-nav="home" class="nav-main-btn px-3 py-2 rounded-lg text-brand-gold bg-brand-navyLight/60 text-sm font-semibold">Головна</button>
+
+                    <!-- Про нас -->
+                    <div class="relative nav-item">
+                        <button type="button" data-nav="about" class="nav-trigger nav-main-btn flex items-center gap-1 px-3 py-2 rounded-lg text-gray-200 hover:text-brand-gold text-sm font-semibold">
+                            <span>Про нас</span>
+                            <svg class="w-4 h-4 text-brand-gold chevron transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="dropdown-panel hidden absolute left-0 mt-2 w-60 bg-brand-navy border border-brand-gold/50 rounded-xl shadow-2xl py-2 z-50">
+                            <button type="button" onclick="openPage('about', 'expert')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold">Олександр Шарпатий</button>
+                            <button type="button" onclick="openPage('about', 'principles')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold border-t border-white/10">Принципи незалежності</button>
+                            <button type="button" onclick="openPage('about', 'guarantees')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold border-t border-white/10">Конфіденційність</button>
+                        </div>
+                    </div>
+
+                    <!-- Етапи роботи -->
+                    <div class="relative nav-item">
+                        <button type="button" data-nav="stages" class="nav-trigger nav-main-btn flex items-center gap-1 px-3 py-2 rounded-lg text-gray-200 hover:text-brand-gold text-sm font-semibold">
+                            <span>Етапи роботи</span>
+                            <svg class="w-4 h-4 text-brand-gold chevron transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="dropdown-panel hidden absolute left-0 mt-2 w-60 bg-brand-navy border border-brand-gold/50 rounded-xl shadow-2xl py-2 z-50">
+                            <button type="button" onclick="openPage('stages', 'step1')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold">01. Аудит господарства</button>
+                            <button type="button" onclick="openPage('stages', 'step2')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold border-t border-white/10">02. Аналіз показників</button>
+                            <button type="button" onclick="openPage('stages', 'step3')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold border-t border-white/10">03. Технологічні рішення</button>
+                            <button type="button" onclick="openPage('stages', 'step4')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold border-t border-white/10">04. Результат</button>
+                        </div>
+                    </div>
+
+                    <!-- Послуги -->
+                    <div class="relative nav-item">
+                        <button type="button" data-nav="services" class="nav-trigger nav-main-btn flex items-center gap-1 px-3 py-2 rounded-lg text-gray-200 hover:text-brand-gold text-sm font-semibold">
+                            <span>Послуги</span>
+                            <svg class="w-4 h-4 text-brand-gold chevron transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="dropdown-panel hidden absolute left-0 mt-2 w-64 bg-brand-navy border border-brand-gold/50 rounded-xl shadow-2xl py-2 z-50">
+                            <button type="button" onclick="openPage('services', 'audit')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold">Технологічний аудит</button>
+                            <button type="button" onclick="openPage('services', 'feeding')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold border-t border-white/10">Оптимізація годівлі</button>
+                            <button type="button" onclick="openPage('services', 'repro')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold border-t border-white/10">Відтворення стада</button>
+                            <button type="button" onclick="openPage('services', 'bio')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold border-t border-white/10">Біобезпека та мікроклімат</button>
+                        </div>
+                    </div>
+
+                    <!-- Оцінка ефективності і прайс -->
+                    <div class="relative nav-item">
+                        <button type="button" data-nav="efficiency" class="nav-trigger nav-main-btn flex items-center gap-1 px-3 py-2 rounded-lg text-gray-200 hover:text-brand-gold text-sm font-semibold">
+                            <span>Оцінка ефективності і прайс</span>
+                            <svg class="w-4 h-4 text-brand-gold chevron transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="dropdown-panel hidden absolute right-0 mt-2 w-72 bg-brand-navy border border-brand-gold/50 rounded-xl shadow-2xl py-2 z-50">
+                            <button type="button" onclick="openPage('efficiency', 'calc-fcr')" class="w-full text-left px-4 py-2 text-sm text-brand-goldLight font-semibold hover:bg-brand-navyLight">1. Калькулятор конверсії (FCR)</button>
+                            <button type="button" onclick="openPage('efficiency', 'calc-liveborn')" class="w-full text-left px-4 py-2 text-sm text-brand-goldLight font-semibold hover:bg-brand-navyLight border-t border-white/10">2. Калькулятор живонароджених</button>
+                            <button type="button" onclick="openPage('efficiency', 'calc-weaned')" class="w-full text-left px-4 py-2 text-sm text-brand-goldLight font-semibold hover:bg-brand-navyLight border-t border-white/10">3. Калькулятор відлучених (PSY)</button>
+                            <button type="button" onclick="openPage('efficiency', 'calc-feed')" class="w-full text-left px-4 py-2 text-sm text-brand-goldLight font-semibold hover:bg-brand-navyLight border-t border-white/10">4. Калькулятор кормів та раціону</button>
+                            <button type="button" onclick="openPage('efficiency', 'price')" class="w-full text-left px-4 py-2 text-sm text-white font-bold hover:bg-brand-navyLight border-t border-brand-gold/40">Пакети послуг та прайс →</button>
+                        </div>
+                    </div>
+
+                    <!-- Контакти -->
+                    <div class="relative nav-item">
+                        <button type="button" data-nav="contacts" class="nav-trigger nav-main-btn flex items-center gap-1 px-3 py-2 rounded-lg text-gray-200 hover:text-brand-gold text-sm font-semibold">
+                            <span>Контакти</span>
+                            <svg class="w-4 h-4 text-brand-gold chevron transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="dropdown-panel hidden absolute right-0 mt-2 w-60 bg-brand-navy border border-brand-gold/50 rounded-xl shadow-2xl py-2 z-50">
+                            <button type="button" onclick="openPage('contacts', 'phone')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold">Телефон та месенджери</button>
+                            <button type="button" onclick="openPage('contacts', 'social')" class="w-full text-left px-4 py-2 text-sm text-gray-200 hover:bg-brand-navyLight hover:text-brand-gold border-t border-white/10">Соцмережі (TikTok)</button>
+                            <button type="button" onclick="openPage('contacts', 'form')" class="w-full text-left px-4 py-2 text-sm text-brand-gold font-bold hover:bg-brand-navyLight border-t border-white/10">Заявка онлайн →</button>
+                        </div>
+                    </div>
+                </nav>
+
+                <button id="mobile-menu-btn" class="lg:hidden flex items-center gap-2 text-brand-gold border border-brand-gold/40 px-3 py-2 rounded-lg">
+                    <span class="text-xs font-bold uppercase">Меню</span>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-navyDark border-t border-brand-gold/30 px-4 pt-3 pb-6 space-y-2 max-h-[82vh] overflow-y-auto">
+            <button type="button" onclick="openPage('home')" class="w-full text-left px-4 py-2.5 rounded-xl bg-brand-navy text-brand-gold font-bold text-sm">Головна</button>
+            <button type="button" onclick="openPage('about')" class="w-full text-left px-4 py-2.5 rounded-xl bg-brand-navy/70 text-white font-semibold text-sm">Про нас</button>
+            <button type="button" onclick="openPage('stages')" class="w-full text-left px-4 py-2.5 rounded-xl bg-brand-navy/70 text-white font-semibold text-sm">Етапи роботи</button>
+            <button type="button" onclick="openPage('services')" class="w-full text-left px-4 py-2.5 rounded-xl bg-brand-navy/70 text-white font-semibold text-sm">Послуги</button>
+            <div class="border border-brand-gold/30 rounded-xl p-2 bg-brand-navy/40 space-y-1">
+                <div class="px-2 py-1 text-xs font-bold text-brand-gold uppercase">Калькулятори та прайс</div>
+                <button type="button" onclick="openPage('efficiency', 'calc-fcr')" class="w-full text-left px-3 py-1.5 text-sm text-gray-200">• Конверсія корму (FCR)</button>
+                <button type="button" onclick="openPage('efficiency', 'calc-liveborn')" class="w-full text-left px-3 py-1.5 text-sm text-gray-200">• Живонароджені поросята</button>
+                <button type="button" onclick="openPage('efficiency', 'calc-weaned')" class="w-full text-left px-3 py-1.5 text-sm text-gray-200">• Відлучені поросята (PSY)</button>
+                <button type="button" onclick="openPage('efficiency', 'calc-feed')" class="w-full text-left px-3 py-1.5 text-sm text-gray-200">• Калькулятор кормів та раціону</button>
+                <button type="button" onclick="openPage('efficiency', 'price')" class="w-full text-left px-3 py-1.5 text-sm text-brand-goldLight font-semibold">• Пакети та прайс</button>
+            </div>
+            <button type="button" onclick="openPage('contacts')" class="w-full text-left px-4 py-2.5 rounded-xl bg-brand-navy/70 text-white font-semibold text-sm">Контакти</button>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- 1. ГОЛОВНА -->
+        <section id="page-home" class="page-view hero-pattern py-16 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-navyLight border border-brand-gold/40 text-brand-goldLight text-xs font-semibold uppercase tracking-wider mb-6">
+                            Незалежний консультант зі свинарства
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight mb-6">
+                            Максимізуйте прибутковість вашого <span class="gold-gradient-text">свиногосподарства</span>
+                        </h1>
+                        <p class="text-gray-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                            Технологічний супровід без прив'язки до постачальників кормів чи препаратів: <strong class="text-white">Аудит • Аналіз • Рішення • Результат</strong>.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <button type="button" onclick="openPage('contacts', 'form')" class="gold-gradient-bg text-brand-navy font-bold px-8 py-4 rounded-xl shadow-xl hover:brightness-110">
+                                Замовити аудит ферми
+                            </button>
+                            <button type="button" onclick="openPage('efficiency', 'calc-fcr')" class="border border-brand-gold/60 text-white hover:bg-brand-gold/10 font-semibold px-8 py-4 rounded-xl">
+                                Відкрити калькулятори
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-12 pt-8 border-t border-white/10 text-left">
+                            <button type="button" onclick="openPage('efficiency', 'calc-fcr')" class="p-3.5 rounded-xl bg-brand-navyLight/60 border border-brand-gold/30 hover:border-brand-gold">
+                                <div class="text-brand-gold font-bold text-xs uppercase">Конверсія →</div>
+                                <div class="text-gray-300 text-xs mt-1">Економія FCR</div>
+                            </button>
+                            <button type="button" onclick="openPage('efficiency', 'calc-liveborn')" class="p-3.5 rounded-xl bg-brand-navyLight/60 border border-brand-gold/30 hover:border-brand-gold">
+                                <div class="text-brand-gold font-bold text-xs uppercase">Живонароджені →</div>
+                                <div class="text-gray-300 text-xs mt-1">Приріст гнізда</div>
+                            </button>
+                            <button type="button" onclick="openPage('efficiency', 'calc-weaned')" class="p-3.5 rounded-xl bg-brand-navyLight/60 border border-brand-gold/30 hover:border-brand-gold">
+                                <div class="text-brand-gold font-bold text-xs uppercase">Відлучені →</div>
+                                <div class="text-gray-300 text-xs mt-1">Показник PSY</div>
+                            </button>
+                            <button type="button" onclick="openPage('efficiency', 'calc-feed')" class="p-3.5 rounded-xl bg-brand-navyLight/60 border border-brand-gold/30 hover:border-brand-gold">
+                                <div class="text-brand-gold font-bold text-xs uppercase">Корми →</div>
+                                <div class="text-gray-300 text-xs mt-1">Потреба та раціон</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-72 h-72 sm:w-88 sm:h-88 rounded-full bg-white p-4 shadow-2xl border-4 border-brand-gold flex items-center justify-center text-center">
+                            <div class="w-full h-full rounded-full border-2 border-brand-navy flex flex-col items-center justify-between py-6 px-4 overflow-hidden">
+                                <div class="text-[10px] font-bold tracking-[0.2em] text-brand-navy uppercase">Аудит • Аналіз • Рішення • Результат</div>
+                                <div class="font-serif text-6xl sm:text-7xl font-extrabold gold-gradient-text leading-none">SC</div>
+                                <div class="w-[106%] bg-brand-navy py-2 px-2 border-y-2 border-brand-gold">
+                                    <div class="text-white font-extrabold tracking-widest text-base sm:text-lg leading-none">SHARPATYI</div>
+                                    <div class="text-brand-gold text-[10px] font-bold tracking-[0.3em] mt-1">CONSULTING</div>
+                                </div>
+                                <div class="text-[9px] font-bold text-brand-navy uppercase leading-tight">Незалежний консультант<br>зі свинарства</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ПРО НАС -->
+        <section id="page-about" class="page-view hidden py-14 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-brand-gold/30">
+                    <h1 class="text-3xl font-extrabold text-brand-navy">Про нас</h1>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="switchSubTab('about', 'expert')" data-subtab="about-expert" class="subtab-btn px-4 py-2 rounded-lg text-xs font-bold bg-brand-navy text-brand-gold">Засновник</button>
+                        <button type="button" onclick="switchSubTab('about', 'principles')" data-subtab="about-principles" class="subtab-btn px-4 py-2 rounded-lg text-xs font-bold bg-brand-cream text-brand-navy">Принципи незалежності</button>
+                        <button type="button" onclick="switchSubTab('about', 'guarantees')" data-subtab="about-guarantees" class="subtab-btn px-4 py-2 rounded-lg text-xs font-bold bg-brand-cream text-brand-navy">Конфіденційність</button>
+                    </div>
+                </div>
+
+                <div id="sub-about-expert" class="subtab-content bg-brand-cream rounded-3xl p-8 border border-brand-gold/30 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <h2 class="text-2xl font-extrabold text-brand-navy mb-4">Шарпатий Олександр</h2>
+                        <p class="text-gray-700 leading-relaxed mb-4"><strong>SHARPATYI CONSULTING</strong> — незалежний консалтинг у промисловому свинарстві. Допомагаємо власникам ферм підвищувати ефективність виробництва, знижувати собівартість свинини та налагоджувати чіткі технологічні процеси.</p>
+                        <button type="button" onclick="openPage('stages')" class="gold-gradient-bg text-brand-navy font-bold text-sm px-6 py-3 rounded-xl">Етапи роботи →</button>
+                    </div>
+                    <div class="lg:col-span-5 bg-brand-navy rounded-2xl p-6 text-white border-2 border-brand-gold">
+                        <p class="italic text-gray-200 mb-4">«У свинарстві не буває дрібниць. Кожен грам приросту та кожна десята частка конверсії корму формують фінансовий успіх ферми.»</p>
+                        <div class="font-bold text-brand-gold">Олександр Шарпатий</div>
+                    </div>
+                </div>
+
+                <div id="sub-about-principles" class="subtab-content hidden bg-brand-cream rounded-3xl p-8 border border-brand-gold/30 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-brand-gold/20">
+                        <h3 class="font-bold text-brand-goldDark mb-2">Без прихованих комісій</h3>
+                        <p class="text-sm text-gray-600">Не продаємо премікси, корми чи ветпрепарати — працюємо виключно в інтересах господарства.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-brand-gold/20">
+                        <h3 class="font-bold text-brand-goldDark mb-2">Об'єктивний аудит</h3>
+                        <p class="text-sm text-gray-600">Перевіряємо реальну віддачу від поточних рецептур та технологічних схем.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-brand-gold/20">
+                        <h3 class="font-bold text-brand-goldDark mb-2">Фокус на рентабельності</h3>
+                        <p class="text-sm text-gray-600">Кожна рекомендація підкріплена економічним розрахунком окупності.</p>
+                    </div>
+                </div>
+
+                <div id="sub-about-guarantees" class="subtab-content hidden bg-brand-cream rounded-3xl p-8 border border-brand-gold/30">
+                    <h2 class="text-2xl font-bold text-brand-navy mb-3">Повна конфіденційність даних</h2>
+                    <p class="text-gray-700">Виробничі звіти, рецептури кормів та внутрішні показники вашого підприємства не передаються третім особам.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ЕТАПИ РОБОТИ -->
+        <section id="page-stages" class="page-view hidden py-14 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-brand-gold/30">
+                    <h1 class="text-3xl font-extrabold text-brand-navy">Етапи роботи</h1>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="switchSubTab('stages', 'all')" data-subtab="stages-all" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-navy text-brand-gold">Усі етапи</button>
+                        <button type="button" onclick="switchSubTab('stages', 'step1')" data-subtab="stages-step1" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-cream text-brand-navy">01. Аудит</button>
+                        <button type="button" onclick="switchSubTab('stages', 'step2')" data-subtab="stages-step2" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-cream text-brand-navy">02. Аналіз</button>
+                        <button type="button" onclick="switchSubTab('stages', 'step3')" data-subtab="stages-step3" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-cream text-brand-navy">03. Рішення</button>
+                        <button type="button" onclick="switchSubTab('stages', 'step4')" data-subtab="stages-step4" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-cream text-brand-navy">04. Результат</button>
+                    </div>
+                </div>
+
+                <div id="sub-stages-all" class="subtab-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div onclick="switchSubTab('stages', 'step1')" class="cursor-pointer bg-brand-cream p-6 rounded-2xl border border-brand-gold/30 hover:border-brand-gold">
+                        <div class="text-2xl font-serif font-bold text-brand-goldDark mb-3">01. АУДИТ</div>
+                        <p class="text-sm text-gray-600">Виїзна інспекція всіх цехів, мікроклімату, стану поголів'я та біобезпеки.</p>
+                    </div>
+                    <div onclick="switchSubTab('stages', 'step2')" class="cursor-pointer bg-brand-cream p-6 rounded-2xl border border-brand-gold/30 hover:border-brand-gold">
+                        <div class="text-2xl font-serif font-bold text-brand-goldDark mb-3">02. АНАЛІЗ</div>
+                        <p class="text-sm text-gray-600">Розбір звітів, конверсії корму (FCR), рецептур та збереженості поросят.</p>
+                    </div>
+                    <div onclick="switchSubTab('stages', 'step3')" class="cursor-pointer bg-brand-cream p-6 rounded-2xl border border-brand-gold/30 hover:border-brand-gold">
+                        <div class="text-2xl font-serif font-bold text-brand-goldDark mb-3">03. РІШЕННЯ</div>
+                        <p class="text-sm text-gray-600">Оптимізація раціонів, оновлення технологічних протоколів та навчання персоналу.</p>
+                    </div>
+                    <div onclick="switchSubTab('stages', 'step4')" class="cursor-pointer bg-brand-navy text-white p-6 rounded-2xl border-2 border-brand-gold">
+                        <div class="text-2xl font-serif font-bold text-brand-gold mb-3">04. РЕЗУЛЬТАТ</div>
+                        <p class="text-sm text-gray-300">Зростання приростів, зниження собівартості 1 кг ваги та збільшення прибутку.</p>
+                    </div>
+                </div>
+
+                <div id="sub-stages-step1" class="subtab-content hidden bg-brand-cream p-8 rounded-2xl border border-brand-gold/30">
+                    <h2 class="text-2xl font-bold mb-3">01. Аудит господарства</h2>
+                    <p class="text-gray-700">Комплексна перевірка репродуктора, цеху опоросу, дорощування та відгодівлі з фіксацією вузьких місць.</p>
+                </div>
+                <div id="sub-stages-step2" class="subtab-content hidden bg-brand-cream p-8 rounded-2xl border border-brand-gold/30">
+                    <h2 class="text-2xl font-bold mb-3">02. Аналіз показників</h2>
+                    <p class="text-gray-700">Розрахунок реальної собівартості кормодня, аналіз падежу, вибракування та ефективності використання кормів.</p>
+                </div>
+                <div id="sub-stages-step3" class="subtab-content hidden bg-brand-cream p-8 rounded-2xl border border-brand-gold/30">
+                    <h2 class="text-2xl font-bold mb-3">03. Технологічні рішення</h2>
+                    <p class="text-gray-700">Покроковий план змін: корекція рецептур, налаштування годівниць і вентиляції, інструктаж операторів.</p>
+                </div>
+                <div id="sub-stages-step4" class="subtab-content hidden bg-brand-navy text-white p-8 rounded-2xl border-2 border-brand-gold">
+                    <h2 class="text-2xl font-bold text-brand-gold mb-3">04. Досягнення результату</h2>
+                    <p class="text-gray-300 mb-4">Супровід впровадження змін до виходу ферми на цільові виробничі та фінансові KPI.</p>
+                    <button type="button" onclick="openPage('contacts', 'form')" class="gold-gradient-bg text-brand-navy font-bold px-6 py-3 rounded-xl">Замовити аудит</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ПОСЛУГИ -->
+        <section id="page-services" class="page-view hidden py-14 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-brand-gold/30">
+                    <h1 class="text-3xl font-extrabold text-brand-navy">Послуги</h1>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="switchSubTab('services', 'all')" data-subtab="services-all" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-navy text-brand-gold">Усі послуги</button>
+                        <button type="button" onclick="switchSubTab('services', 'audit')" data-subtab="services-audit" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-cream text-brand-navy">Аудит</button>
+                        <button type="button" onclick="switchSubTab('services', 'feeding')" data-subtab="services-feeding" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-cream text-brand-navy">Годівля</button>
+                        <button type="button" onclick="switchSubTab('services', 'repro')" data-subtab="services-repro" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-cream text-brand-navy">Відтворення</button>
+                        <button type="button" onclick="switchSubTab('services', 'bio')" data-subtab="services-bio" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-cream text-brand-navy">Біобезпека</button>
+                    </div>
+                </div>
+
+                <div id="sub-services-all" class="subtab-content grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div onclick="switchSubTab('services', 'audit')" class="cursor-pointer bg-brand-cream p-6 rounded-2xl border border-brand-gold/30 hover:border-brand-gold">
+                        <h3 class="text-lg font-bold mb-2">Комплексний технологічний аудит</h3>
+                        <p class="text-sm text-gray-600">Повна діагностика цехів із письмовим звітом та планом оптимізації.</p>
+                    </div>
+                    <div onclick="switchSubTab('services', 'feeding')" class="cursor-pointer bg-brand-cream p-6 rounded-2xl border border-brand-gold/30 hover:border-brand-gold">
+                        <h3 class="text-lg font-bold mb-2">Оптимізація годівлі та раціонів</h3>
+                        <p class="text-sm text-gray-600">Балансування поживності, контроль сировини та зниження витрат на корми.</p>
+                    </div>
+                    <div onclick="switchSubTab('services', 'repro')" class="cursor-pointer bg-brand-cream p-6 rounded-2xl border border-brand-gold/30 hover:border-brand-gold">
+                        <h3 class="text-lg font-bold mb-2">Управління відтворенням стада</h3>
+                        <p class="text-sm text-gray-600">Підвищення багатоплідності, збереженості поросят на підсосі та показника PSY.</p>
+                    </div>
+                    <div onclick="switchSubTab('services', 'bio')" class="cursor-pointer bg-brand-cream p-6 rounded-2xl border border-brand-gold/30 hover:border-brand-gold">
+                        <h3 class="text-lg font-bold mb-2">Біобезпека, мікроклімат та навчання</h3>
+                        <p class="text-sm text-gray-600">Налаштування вентиляції, санітарних розривів та практичне навчання персоналу.</p>
+                    </div>
+                </div>
+
+                <div id="sub-services-audit" class="subtab-content hidden bg-brand-cream p-8 rounded-2xl border border-brand-gold/30">
+                    <h2 class="text-2xl font-bold mb-3">Комплексний технологічний аудит</h2>
+                    <p class="text-gray-700 mb-4">Детальна перевірка технології утримання, годівлі, мікроклімату та менеджменту стада з розрахунком фінансових резервів.</p>
+                    <button type="button" onclick="openPage('efficiency', 'price')" class="gold-gradient-bg text-brand-navy font-bold px-6 py-3 rounded-xl">Переглянути прайс</button>
+                </div>
+                <div id="sub-services-feeding" class="subtab-content hidden bg-brand-cream p-8 rounded-2xl border border-brand-gold/30">
+                    <h2 class="text-2xl font-bold mb-3">Оптимізація годівлі та раціонів</h2>
+                    <p class="text-gray-700 mb-4">Перевірка рецептів комбікормів, фракції помелу та налаштування годівниць для зниження FCR без переплат.</p>
+                    <button type="button" onclick="openPage('efficiency', 'calc-feed')" class="gold-gradient-bg text-brand-navy font-bold px-6 py-3 rounded-xl">Відкрити калькулятор кормів</button>
+                </div>
+                <div id="sub-services-repro" class="subtab-content hidden bg-brand-cream p-8 rounded-2xl border border-brand-gold/30">
+                    <h2 class="text-2xl font-bold mb-3">Управління відтворенням стада</h2>
+                    <p class="text-gray-700 mb-4">Робота зі свиноматками, осіменінням, опоросами та збереженістю підсисних поросят.</p>
+                    <button type="button" onclick="openPage('efficiency', 'calc-liveborn')" class="gold-gradient-bg text-brand-navy font-bold px-6 py-3 rounded-xl">Калькулятори репродуктора</button>
+                </div>
+                <div id="sub-services-bio" class="subtab-content hidden bg-brand-cream p-8 rounded-2xl border border-brand-gold/30">
+                    <h2 class="text-2xl font-bold mb-3">Біобезпека та мікроклімат</h2>
+                    <p class="text-gray-700 mb-4">Контроль вентиляції, температурних режимів та санітарних протоколів у всіх секціях.</p>
+                    <button type="button" onclick="openPage('contacts', 'form')" class="gold-gradient-bg text-brand-navy font-bold px-6 py-3 rounded-xl">Замовити виїзд</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ОЦІНКА ЕФЕКТИВНОСТІ І ПРАЙС (4 КАЛЬКУЛЯТОРИ + ПРАЙС) -->
+        <section id="page-efficiency" class="page-view hidden py-14 bg-brand-navy text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-white/15">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-brand-gold">Інструменти розрахунку</div>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Оцінка ефективності і прайс</h1>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="switchSubTab('efficiency', 'calc-fcr')" data-subtab="efficiency-calc-fcr" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold gold-gradient-bg text-brand-navy">1. Конверсія (FCR)</button>
+                        <button type="button" onclick="switchSubTab('efficiency', 'calc-liveborn')" data-subtab="efficiency-calc-liveborn" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-navyLight text-white border border-brand-gold/40">2. Живонароджені</button>
+                        <button type="button" onclick="switchSubTab('efficiency', 'calc-weaned')" data-subtab="efficiency-calc-weaned" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-navyLight text-white border border-brand-gold/40">3. Відлучені (PSY)</button>
+                        <button type="button" onclick="switchSubTab('efficiency', 'calc-feed')" data-subtab="efficiency-calc-feed" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-navyLight text-white border border-brand-gold/40">4. Калькулятор кормів</button>
+                        <button type="button" onclick="switchSubTab('efficiency', 'price')" data-subtab="efficiency-price" class="subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-navyLight text-white border border-brand-gold/40">Прайс</button>
+                    </div>
+                </div>
+
+                <!-- КАЛЬКУЛЯТОР 1: КОНВЕРСІЯ (FCR) -->
+                <div id="sub-efficiency-calc-fcr" class="subtab-content max-w-5xl mx-auto">
+                    <h2 class="text-2xl font-extrabold mb-2">1. Калькулятор конверсії корму (FCR)</h2>
+                    <p class="text-gray-300 text-sm mb-6">Розрахунок річної економії корму та коштів при покращенні FCR на відгодівлі.</p>
+                    <div class="bg-brand-navyLight/90 border border-brand-gold/40 rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Поголів'я на відгодівлі (гол./рік):</span><span id="fcr-heads-val" class="text-brand-gold font-bold">5 000 гол.</span></div>
+                                <input type="range" id="fcr-heads" min="500" max="50000" step="500" value="5000" class="w-full accent-brand-gold">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Середня вага реалізації (кг):</span><span id="fcr-weight-val" class="text-brand-gold font-bold">115 кг</span></div>
+                                <input type="range" id="fcr-weight" min="95" max="135" step="1" value="115" class="w-full accent-brand-gold">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Зниження конверсії (FCR):</span><span id="fcr-diff-val" class="text-brand-gold font-bold">-0.15 кг/кг</span></div>
+                                <input type="range" id="fcr-diff" min="0.05" max="0.35" step="0.01" value="0.15" class="w-full accent-brand-gold">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Вартість 1 тонни корму (грн):</span><span id="fcr-price-val" class="text-brand-gold font-bold">14 500 грн</span></div>
+                                <input type="range" id="fcr-price" min="10000" max="22000" step="250" value="14500" class="w-full accent-brand-gold">
+                            </div>
+                        </div>
+                        <div class="bg-brand-navy rounded-2xl p-6 border border-brand-gold/50 text-center">
+                            <div class="text-xs uppercase text-gray-400">Економія корму за рік</div>
+                            <div id="fcr-res-tons" class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-5">86.25 тонн</div>
+                            <div class="text-xs uppercase text-brand-goldLight">Економія коштів за рік</div>
+                            <div id="fcr-res-money" class="text-3xl sm:text-4xl font-extrabold gold-gradient-text mt-1 mb-6">1 250 625 грн</div>
+                            <button type="button" onclick="openPage('contacts', 'form')" class="w-full gold-gradient-bg text-brand-navy font-bold py-3 rounded-xl">Замовити аудит годівлі</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КАЛЬКУЛЯТОР 2: ЖИВОНАРОДЖЕНІ -->
+                <div id="sub-efficiency-calc-liveborn" class="subtab-content hidden max-w-5xl mx-auto">
+                    <h2 class="text-2xl font-extrabold mb-2">2. Калькулятор живонароджених поросят</h2>
+                    <p class="text-gray-300 text-sm mb-6">Оцінка додаткового приплоду та виручки при збільшенні багатоплідності свиноматок.</p>
+                    <div class="bg-brand-navyLight/90 border border-brand-gold/40 rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Кількість свиноматок (гол.):</span><span id="lb-sows-val" class="text-brand-gold font-bold">500 гол.</span></div>
+                                <input type="range" id="lb-sows" min="50" max="5000" step="50" value="500" class="w-full accent-brand-gold">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Опоросів на свиноматку за рік:</span><span id="lb-farr-val" class="text-brand-gold font-bold">2.35</span></div>
+                                <input type="range" id="lb-farr" min="2.0" max="2.55" step="0.05" value="2.35" class="w-full accent-brand-gold">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Приріст живонароджених на гніздо:</span><span id="lb-gain-val" class="text-brand-gold font-bold">+1.2 гол.</span></div>
+                                <input type="range" id="lb-gain" min="0.2" max="3.0" step="0.1" value="1.2" class="w-full accent-brand-gold">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Цінність 1 поросяти (грн):</span><span id="lb-val-val" class="text-brand-gold font-bold">2 200 грн</span></div>
+                                <input type="range" id="lb-val" min="1200" max="4500" step="100" value="2200" class="w-full accent-brand-gold">
+                            </div>
+                        </div>
+                        <div class="bg-brand-navy rounded-2xl p-6 border border-brand-gold/50 text-center">
+                            <div class="text-xs uppercase text-gray-400">Додатково живонароджених / рік</div>
+                            <div id="lb-res-heads" class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-5">+1 410 голів</div>
+                            <div class="text-xs uppercase text-brand-goldLight">Фінансовий ефект за рік</div>
+                            <div id="lb-res-money" class="text-3xl sm:text-4xl font-extrabold gold-gradient-text mt-1 mb-6">3 102 000 грн</div>
+                            <button type="button" onclick="openPage('contacts', 'form')" class="w-full gold-gradient-bg text-brand-navy font-bold py-3 rounded-xl">Покращити репродуктор</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КАЛЬКУЛЯТОР 3: ВІДЛУЧЕНІ (PSY) -->
+                <div id="sub-efficiency-calc-weaned" class="subtab-content hidden max-w-5xl mx-auto">
+                    <h2 class="text-2xl font-extrabold mb-2">3. Калькулятор відлучених поросят (PSY)</h2>
+                    <p class="text-gray-300 text-sm mb-6">Розрахунок збережених поросят на підсосі та зростання показника PSY (відлучених на свиноматку/рік).</p>
+                    <div class="bg-brand-navyLight/90 border border-brand-gold/40 rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Кількість свиноматок (гол.):</span><span id="wn-sows-val" class="text-brand-gold font-bold">500 гол.</span></div>
+                                <input type="range" id="wn-sows" min="50" max="5000" step="50" value="500" class="w-full accent-brand-gold">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Живонароджених на гніздо (гол.):</span><span id="wn-born-val" class="text-brand-gold font-bold">14.2 гол.</span></div>
+                                <input type="range" id="wn-born" min="11.0" max="17.5" step="0.2" value="14.2" class="w-full accent-brand-gold">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Зменшення відходу на підсосі (відсотків):</span><span id="wn-save-val" class="text-brand-gold font-bold">-4.5 %</span></div>
+                                <input type="range" id="wn-save" min="1.0" max="12.0" step="0.5" value="4.5" class="w-full accent-brand-gold">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Вартість 1 відлученого поросяти (грн):</span><span id="wn-price-val" class="text-brand-gold font-bold">2 800 грн</span></div>
+                                <input type="range" id="wn-price" min="1800" max="5000" step="100" value="2800" class="w-full accent-brand-gold">
+                            </div>
+                        </div>
+                        <div class="bg-brand-navy rounded-2xl p-6 border border-brand-gold/50 text-center">
+                            <div class="text-xs uppercase text-gray-400">Збережено поросят за рік</div>
+                            <div id="wn-res-heads" class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-1">+751 голів</div>
+                            <div id="wn-res-psy" class="text-xs text-brand-gold mb-4">Приріст PSY: +1.50 гол./свиноматку</div>
+                            <div class="text-xs uppercase text-brand-goldLight">Додатковий дохід</div>
+                            <div id="wn-res-money" class="text-3xl sm:text-4xl font-extrabold gold-gradient-text mt-1 mb-6">2 102 800 грн</div>
+                            <button type="button" onclick="openPage('contacts', 'form')" class="w-full gold-gradient-bg text-brand-navy font-bold py-3 rounded-xl">Аудит цеху опоросу</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КАЛЬКУЛЯТОР 4: КАЛЬКУЛЯТОР КОРМІВ ТА ВАРТОСТІ РАЦІОНУ -->
+                <div id="sub-efficiency-calc-feed" class="subtab-content hidden max-w-5xl mx-auto">
+                    <h2 class="text-2xl font-extrabold mb-2">4. Калькулятор кормів та вартості раціону</h2>
+                    <p class="text-gray-300 text-sm mb-6">Розрахунок загальної потреби в комбікормі на партію свиней (від 8 до 115 кг) та вартості 1 тонни корму за рецептом.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-brand-navyLight/90 border border-brand-gold/40 rounded-3xl p-6">
+                            <h3 class="text-lg font-bold text-brand-gold mb-4">А. Потреба в комбікормі на поголів'я</h3>
+                            <div class="space-y-4 mb-6">
+                                <div>
+                                    <label class="block text-xs text-gray-300 mb-1">Кількість голів у партії:</label>
+                                    <input type="number" id="fd-heads" value="1000" min="10" max="100000" class="w-full px-3 py-2 rounded-lg bg-brand-navy border border-brand-gold/40 text-white font-bold">
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 text-xs">
+                                    <div>
+                                        <label class="block text-gray-400 mb-1">Стартер (кг/гол)</label>
+                                        <input type="number" id="fd-starter" value="32" class="w-full px-2.5 py-2 rounded-lg bg-brand-navy border border-white/20 text-white font-semibold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-400 mb-1">Гровер (кг/гол)</label>
+                                        <input type="number" id="fd-grower" value="95" class="w-full px-2.5 py-2 rounded-lg bg-brand-navy border border-white/20 text-white font-semibold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-400 mb-1">Фінішер (кг/гол)</label>
+                                        <input type="number" id="fd-finisher" value="138" class="w-full px-2.5 py-2 rounded-lg bg-brand-navy border border-white/20 text-white font-semibold">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-brand-navy p-4 rounded-2xl border border-brand-gold/40 space-y-2 text-sm">
+                                <div class="flex justify-between"><span class="text-gray-400">Стартер всього:</span><span id="fd-tot-starter" class="font-bold">32.0 т</span></div>
+                                <div class="flex justify-between"><span class="text-gray-400">Гровер всього:</span><span id="fd-tot-grower" class="font-bold">95.0 т</span></div>
+                                <div class="flex justify-between"><span class="text-gray-400">Фінішер всього:</span><span id="fd-tot-finisher" class="font-bold">138.0 т</span></div>
+                                <div class="flex justify-between pt-2 border-t border-white/15 text-base">
+                                    <span class="text-brand-goldLight font-bold">Загалом корму:</span>
+                                    <span id="fd-tot-all" class="text-brand-gold font-extrabold">265.0 тонн</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-brand-navyLight/90 border border-brand-gold/40 rounded-3xl p-6">
+                            <h3 class="text-lg font-bold text-brand-gold mb-4">Б. Вартість 1 тонни корму (рецепт)</h3>
+                            <div class="space-y-2.5 text-xs mb-4">
+                                <div class="grid grid-cols-12 gap-2 text-gray-400 font-semibold">
+                                    <div class="col-span-5">Компонент</div>
+                                    <div class="col-span-3">Частка (%)</div>
+                                    <div class="col-span-4">Ціна (грн/т)</div>
+                                </div>
+                                <div class="grid grid-cols-12 gap-2 items-center">
+                                    <div class="col-span-5 font-medium">Зернова група</div>
+                                    <input type="number" id="rc-p1" value="72" class="col-span-3 px-2 py-1.5 rounded bg-brand-navy border border-white/20 text-white">
+                                    <input type="number" id="rc-c1" value="8200" class="col-span-4 px-2 py-1.5 rounded bg-brand-navy border border-white/20 text-white">
+                                </div>
+                                <div class="grid grid-cols-12 gap-2 items-center">
+                                    <div class="col-span-5 font-medium">Шрот / макуха</div>
+                                    <input type="number" id="rc-p2" value="23" class="col-span-3 px-2 py-1.5 rounded bg-brand-navy border border-white/20 text-white">
+                                    <input type="number" id="rc-c2" value="18500" class="col-span-4 px-2 py-1.5 rounded bg-brand-navy border border-white/20 text-white">
+                                </div>
+                                <div class="grid grid-cols-12 gap-2 items-center">
+                                    <div class="col-span-5 font-medium">Премікс / БМВД</div>
+                                    <input type="number" id="rc-p3" value="4" class="col-span-3 px-2 py-1.5 rounded bg-brand-navy border border-white/20 text-white">
+                                    <input type="number" id="rc-c3" value="58000" class="col-span-4 px-2 py-1.5 rounded bg-brand-navy border border-white/20 text-white">
+                                </div>
+                                <div class="grid grid-cols-12 gap-2 items-center">
+                                    <div class="col-span-5 font-medium">Олія / добавки</div>
+                                    <input type="number" id="rc-p4" value="1" class="col-span-3 px-2 py-1.5 rounded bg-brand-navy border border-white/20 text-white">
+                                    <input type="number" id="rc-c4" value="36000" class="col-span-4 px-2 py-1.5 rounded bg-brand-navy border border-white/20 text-white">
+                                </div>
+                            </div>
+                            <div class="bg-brand-navy p-4 rounded-2xl border border-brand-gold/40 space-y-2 text-sm">
+                                <div class="flex justify-between"><span class="text-gray-400">Сума компонентів:</span><span id="rc-sum-pct" class="font-bold text-white">100 %</span></div>
+                                <div class="flex justify-between pt-2 border-t border-white/15 text-base">
+                                    <span class="text-brand-goldLight font-bold">Собівартість 1 т:</span>
+                                    <span id="rc-ton-cost" class="text-brand-gold font-extrabold">12 839 грн</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-gray-300">
+                                    <span>Бюджет на всю партію корму:</span>
+                                    <span id="rc-batch-cost" class="font-bold text-white">3 402 335 грн</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ПРАЙС -->
+                <div id="sub-efficiency-price" class="subtab-content hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-brand-navyLight/70 rounded-2xl p-7 border border-brand-gold/30 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-gold mb-2">Експрес-Аудит</h3>
+                            <p class="text-sm text-gray-300 mb-4">Виїзна діагностика цехів ферми (1–2 дні) та виявлення критичних точок втрат.</p>
+                            <ul class="space-y-2 text-xs text-gray-200 mb-6">
+                                <li>✓ Огляд репродуктора, опоросу та відгодівлі</li>
+                                <li>✓ Перевірка мікроклімату та годівлі</li>
+                                <li>✓ Чек-лист першочергових дій</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openPage('contacts', 'form')" class="w-full border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-navy font-bold py-2.5 rounded-xl">Запитати вартість</button>
+                    </div>
+
+                    <div class="bg-brand-navyDark rounded-2xl p-7 border-2 border-brand-gold flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-gold mb-2">Комплексний проєкт</h3>
+                            <p class="text-sm text-gray-300 mb-4">Повний аудит економіки, перерахунок раціонів та дорожня карта реформ.</p>
+                            <ul class="space-y-2 text-xs text-gray-200 mb-6">
+                                <li>✓ Письмовий звіт з аналітикою KPI</li>
+                                <li>✓ Оптимізація рецептур комбікормів</li>
+                                <li>✓ Практичне навчання персоналу</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openPage('contacts', 'form')" class="w-full gold-gradient-bg text-brand-navy font-extrabold py-2.5 rounded-xl">Замовити розрахунок</button>
+                    </div>
+
+                    <div class="bg-brand-navyLight/70 rounded-2xl p-7 border border-brand-gold/30 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-gold mb-2">Постійний супровід</h3>
+                            <p class="text-sm text-gray-300 mb-4">Щомісячний технологічний контроль до виходу господарства на цільові показники.</p>
+                            <ul class="space-y-2 text-xs text-gray-200 mb-6">
+                                <li>✓ Планові виїзди на підприємство</li>
+                                <li>✓ Щотижневий аудит виробничих звітів</li>
+                                <li>✓ Незалежний контроль закупівель</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openPage('contacts', 'form')" class="w-full border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-navy font-bold py-2.5 rounded-xl">Обговорити умови</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. КОНТАКТИ -->
+        <section id="page-contacts" class="page-view hidden py-14 bg-brand-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-3xl font-extrabold text-brand-navy pb-6 mb-8 border-b border-brand-gold/30">Контакти та запис на аудит</h1>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-white p-6 rounded-2xl border border-brand-gold/30">
+                            <div class="text-xs font-bold text-brand-goldDark uppercase">Телефон / Viber / Telegram</div>
+                            <div class="text-xl font-extrabold text-brand-navy mt-1">+38 (0XX) XXX-XX-XX</div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-brand-gold/30">
+                            <div class="text-xs font-bold text-brand-goldDark uppercase">Соціальні мережі</div>
+                            <div class="font-bold text-brand-navy mt-1">TikTok: Шарпатий Олександр (SHARPATYI CONSULTING)</div>
+                        </div>
+                        <div class="bg-brand-navy text-white p-6 rounded-2xl border border-brand-gold">
+                            <div class="font-bold text-brand-gold mb-1">Виїзд по всій Україні</div>
+                            <p class="text-sm text-gray-300">Працюємо з фермами будь-якого масштабу безпосередньо на виробничих майданчиках.</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-8 shadow-lg border border-brand-gold/40">
+                        <h2 class="text-2xl font-bold text-brand-navy mb-6">Залишити заявку</h2>
+                        <form id="consultation-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-brand-navy mb-1">Ваше ім'я *</label>
+                                    <input type="text" required placeholder="Олександр" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-brand-navy mb-1">Телефон *</label>
+                                    <input type="tel" required placeholder="+38 (0__) ___-__-__" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-brand-navy mb-1">Господарство / Поголів'я / Запит</label>
+                                <textarea rows="3" placeholder="Вкажіть область, кількість свиноматок або поголів'я на відгодівлі..." class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm"></textarea>
+                            </div>
+                            <button type="submit" class="w-full gold-gradient-bg text-brand-navy font-extrabold py-4 rounded-xl shadow-lg hover:brightness-110">Надіслати заявку</button>
+                        </form>
+                        <div id="form-success" class="hidden mt-4 p-4 rounded-xl bg-brand-navy text-white border border-brand-gold text-center">
+                            <div class="text-brand-gold font-bold">Заявку успішно надіслано!</div>
+                            <p class="text-xs text-gray-300 mt-1">Олександр Шарпатий зв'яжеться з вами найближчим часом.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-brand-navyDark text-gray-400 py-6 border-t border-brand-gold/30 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs">
+            <div class="text-white font-bold">SHARPATYI CONSULTING <span class="text-brand-gold font-normal">| Незалежний консультант зі свинарства</span></div>
+            <div>© 2026 Аудит • Аналіз • Рішення • Результат</div>
+        </div>
+    </footer>
+
+    <script>
+        const allPages = ['home', 'about', 'stages', 'services', 'efficiency', 'contacts'];
+        const navItems = document.querySelectorAll('.nav-item');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function closeAllDropdowns() {
+            navItems.forEach(item => {
+                item.querySelector('.dropdown-panel').classList.add('hidden');
+                item.querySelector('.chevron').classList.remove('rotate-180');
+            });
+        }
+
+        function openPage(pageId, subTarget = null) {
+            allPages.forEach(id => {
+                const el = document.getElementById('page-' + id);
+                if (el) el.classList.toggle('hidden', id !== pageId);
+            });
+
+            document.querySelectorAll('.nav-main-btn').forEach(btn => {
+                const active = btn.getAttribute('data-nav') === pageId;
+                btn.classList.toggle('text-brand-gold', active);
+                btn.classList.toggle('bg-brand-navyLight/60', active);
+                btn.classList.toggle('text-gray-200', !active);
+            });
+
+            if (pageId === 'about') switchSubTab('about', subTarget || 'expert');
+            if (pageId === 'stages') switchSubTab('stages', subTarget || 'all');
+            if (pageId === 'services') switchSubTab('services', subTarget || 'all');
+            if (pageId === 'efficiency') switchSubTab('efficiency', subTarget || 'calc-fcr');
+
+            closeAllDropdowns();
+            mobileMenu.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchSubTab(section, subName) {
+            const pageEl = document.getElementById('page-' + section);
+            if (!pageEl) return;
+
+            pageEl.querySelectorAll('.subtab-content').forEach(b => b.classList.add('hidden'));
+            const target = document.getElementById(`sub-${section}-${subName}`);
+            if (target) target.classList.remove('hidden');
+
+            pageEl.querySelectorAll('.subtab-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-subtab') === `${section}-${subName}`;
+                if (section === 'efficiency') {
+                    btn.className = isTarget
+                        ? 'subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold gold-gradient-bg text-brand-navy'
+                        : 'subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-navyLight text-white border border-brand-gold/40';
+                } else {
+                    btn.className = isTarget
+                        ? 'subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-navy text-brand-gold'
+                        : 'subtab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-cream text-brand-navy';
+                }
+            });
+        }
+
+        navItems.forEach(item => {
+            const trigger = item.querySelector('.nav-trigger');
+            const panel = item.querySelector('.dropdown-panel');
+            const chevron = item.querySelector('.chevron');
+
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = panel.classList.contains('hidden');
+                closeAllDropdowns();
+                if (isHidden) {
+                    panel.classList.remove('hidden');
+                    chevron.classList.add('rotate-180');
+                }
+            });
+            item.addEventListener('mouseenter', () => {
+                if (window.innerWidth >= 1024) {
+                    closeAllDropdowns();
+                    panel.classList.remove('hidden');
+                    chevron.classList.add('rotate-180');
+                }
+            });
+            item.addEventListener('mouseleave', () => {
+                if (window.innerWidth >= 1024) {
+                    panel.classList.add('hidden');
+                    chevron.classList.remove('rotate-180');
+                }
+            });
+        });
+
+        document.addEventListener('click', closeAllDropdowns);
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        function fmt(n) {
+            return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+
+        // 1. Калькулятор FCR
+        function calcFcr() {
+            const h = +document.getElementById('fcr-heads').value;
+            const w = +document.getElementById('fcr-weight').value;
+            const d = +document.getElementById('fcr-diff').value;
+            const p = +document.getElementById('fcr-price').value;
+
+            document.getElementById('fcr-heads-val').textContent = `${fmt(h)} гол.`;
+            document.getElementById('fcr-weight-val').textContent = `${w} кг`;
+            document.getElementById('fcr-diff-val').textContent = `-${d.toFixed(2)} кг/кг`;
+            document.getElementById('fcr-price-val').textContent = `${fmt(p)} грн`;
+
+            const tons = (h * w * d) / 1000;
+            document.getElementById('fcr-res-tons').textContent = `${tons.toFixed(2)} тонн`;
+            document.getElementById('fcr-res-money').textContent = `${fmt(Math.round(tons * p))} грн`;
+        }
+        ['fcr-heads', 'fcr-weight', 'fcr-diff', 'fcr-price'].forEach(id => document.getElementById(id).addEventListener('input', calcFcr));
+        calcFcr();
+
+        // 2. Калькулятор живонароджених
+        function calcLiveborn() {
+            const s = +document.getElementById('lb-sows').value;
+            const f = +document.getElementById('lb-farr').value;
+            const g = +document.getElementById('lb-gain').value;
+            const v = +document.getElementById('lb-val').value;
+
+            document.getElementById('lb-sows-val').textContent = `${fmt(s)} гол.`;
+            document.getElementById('lb-farr-val').textContent = f.toFixed(2);
+            document.getElementById('lb-gain-val').textContent = `+${g.toFixed(1)} гол.`;
+            document.getElementById('lb-val-val').textContent = `${fmt(v)} грн`;
+
+            const heads = Math.round(s * f * g);
+            document.getElementById('lb-res-heads').textContent = `+${fmt(heads)} голів`;
+            document.getElementById('lb-res-money').textContent = `${fmt(heads * v)} грн`;
+        }
+        ['lb-sows', 'lb-farr', 'lb-gain', 'lb-val'].forEach(id => document.getElementById(id).addEventListener('input', calcLiveborn));
+        calcLiveborn();
+
+        // 3. Калькулятор відлучених (PSY)
+        function calcWeaned() {
+            const s = +document.getElementById('wn-sows').value;
+            const b = +document.getElementById('wn-born').value;
+            const sv = +document.getElementById('wn-save').value;
+            const p = +document.getElementById('wn-price').value;
+
+            document.getElementById('wn-sows-val').textContent = `${fmt(s)} гол.`;
+            document.getElementById('wn-born-val').textContent = `${b.toFixed(1)} гол.`;
+            document.getElementById('wn-save-val').textContent = `-${sv.toFixed(1)} %`;
+            document.getElementById('wn-price-val').textContent = `${fmt(p)} грн`;
+
+            const psyGain = b * 2.35 * (sv / 100);
+            const heads = Math.round(s * psyGain);
+            document.getElementById('wn-res-heads').textContent = `+${fmt(heads)} голів`;
+            document.getElementById('wn-res-psy').textContent = `Приріст PSY: +${psyGain.toFixed(2)} гол./свиноматку`;
+            document.getElementById('wn-res-money').textContent = `${fmt(heads * p)} грн`;
+        }
+        ['wn-sows', 'wn-born', 'wn-save', 'wn-price'].forEach(id => document.getElementById(id).addEventListener('input', calcWeaned));
+        calcWeaned();
+
+        // 4. Калькулятор кормів та рецепту
+        function calcFeed() {
+            const heads = Math.max(0, +document.getElementById('fd-heads').value || 0);
+            const st = Math.max(0, +document.getElementById('fd-starter').value || 0);
+            const gr = Math.max(0, +document.getElementById('fd-grower').value || 0);
+            const fn = Math.max(0, +document.getElementById('fd-finisher').value || 0);
+
+            const tSt = (heads * st) / 1000;
+            const tGr = (heads * gr) / 1000;
+            const tFn = (heads * fn) / 1000;
+            const tAll = tSt + tGr + tFn;
+
+            document.getElementById('fd-tot-starter').textContent = `${tSt.toFixed(2)} т`;
+            document.getElementById('fd-tot-grower').textContent = `${tGr.toFixed(2)} т`;
+            document.getElementById('fd-tot-finisher').textContent = `${tFn.toFixed(2)} т`;
+            document.getElementById('fd-tot-all').textContent = `${tAll.toFixed(2)} тонн`;
+
+            let pctSum = 0;
+            let tonCost = 0;
+            for (let i = 1; i <= 4; i++) {
+                const pct = +document.getElementById(`rc-p${i}`).value || 0;
+                const cost = +document.getElementById(`rc-c${i}`).value || 0;
+                pctSum += pct;
+                tonCost += (pct / 100) * cost;
+            }
+
+            const sumEl = document.getElementById('rc-sum-pct');
+            sumEl.textContent = `${pctSum.toFixed(1)} %`;
+            sumEl.className = Math.abs(pctSum - 100) < 0.01 ? 'font-bold text-green-400' : 'font-bold text-red-400';
+
+            const roundedTonCost = Math.round(tonCost);
+            document.getElementById('rc-ton-cost').textContent = `${fmt(roundedTonCost)} грн`;
+            document.getElementById('rc-batch-cost').textContent = `${fmt(Math.round(tAll * roundedTonCost))} грн`;
+        }
+        ['fd-heads', 'fd-starter', 'fd-grower', 'fd-finisher', 'rc-p1', 'rc-c1', 'rc-p2', 'rc-c2', 'rc-p3', 'rc-c3', 'rc-p4', 'rc-c4']
+            .forEach(id => document.getElementById(id).addEventListener('input', calcFeed));
+        calcFeed();
+
+        // Форма
+        document.getElementById('consultation-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.classList.add('hidden');
+            document.getElementById('form-success').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
